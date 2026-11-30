@@ -1,25 +1,42 @@
-import type { Entry } from '@/lib/content';
-import { str } from '@/lib/content';
-import { Markdown } from '@/lib/ui';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { Entry } from "@/lib/content";
+import { str } from "@/lib/content";
+import { Markdown } from "@/lib/ui";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
-export function SectionHead({ eyebrow, title, intro, center }: { eyebrow: string; title: ReactNode; intro?: ReactNode; center?: boolean }) {
+export function SectionHead({
+  eyebrow,
+  title,
+  intro,
+  center,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  intro?: ReactNode;
+  center?: boolean;
+}) {
   return (
-    <header className={`section-head${center ? ' is-center' : ''}`} data-reveal>
-      <p className="eyebrow">{eyebrow}</p>
+    <header className={`section-head${center ? " is-center" : ""}`} data-reveal>
       <h2>{title}</h2>
       {intro && <p className="lede">{intro}</p>}
     </header>
   );
 }
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  children?: ReactNode;
+}) {
   return (
     <section className="page-hero">
-      <img src="/brand/symbol-dark.svg" alt="" className="page-hero-crest" width={420} height={420} aria-hidden />
       <div className="wrap">
-        <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {intro && <p className="lede">{intro}</p>}
         {children}
@@ -31,8 +48,11 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
 /** Broadcast-style series bar from the brand board — illustrative, never a real result. */
 export function Scoreboard({ kits }: { kits: Entry[] }) {
   return (
-    <figure className="scoreboard" aria-label="Broadcast graphics preview (illustrative)">
-      <figcaption>Broadcast preview · illustrative</figcaption>
+    <figure
+      className="scoreboard"
+      aria-label="Broadcast graphics preview (illustrative)"
+    >
+      <figcaption>Illustrative broadcast preview</figcaption>
       <div className="scoreboard-bar">
         <span className="sb-team">Team A</span>
         <span className="sb-vs">
@@ -46,7 +66,9 @@ export function Scoreboard({ kits }: { kits: Entry[] }) {
         {Array.from({ length: 7 }, (_, i) => (
           <li key={i}>
             <span>G{i + 1}</span>
-            <strong>{str(kits[i] ?? ({ data: {} } as Entry), 'code', '—')}</strong>
+            <strong>
+              {str(kits[i] ?? ({ data: {} } as Entry), "code", "—")}
+            </strong>
           </li>
         ))}
       </ol>
@@ -57,20 +79,24 @@ export function Scoreboard({ kits }: { kits: Entry[] }) {
 /** The pick/ban order as a sequence of slots. */
 export function DraftDiagram() {
   const steps = [
-    { k: 'Ban', who: 'A', note: 'Team A bans' },
-    { k: 'Ban', who: 'B', note: 'Team B bans' },
-    { k: 'G1', who: 'A', note: 'A picks' },
-    { k: 'G2', who: 'B', note: 'B picks' },
-    { k: 'G3', who: 'A', note: 'A picks' },
-    { k: 'G4', who: 'B', note: 'B picks' },
-    { k: 'G5', who: 'A', note: 'A picks' },
-    { k: 'G6', who: '★', note: 'Leader’s ban' },
-    { k: 'G7', who: '★', note: 'Last ban' },
+    { k: "Ban", who: "A", note: "Team A bans" },
+    { k: "Ban", who: "B", note: "Team B bans" },
+    { k: "G1", who: "A", note: "A picks" },
+    { k: "G2", who: "B", note: "B picks" },
+    { k: "G3", who: "A", note: "A picks" },
+    { k: "G4", who: "B", note: "B picks" },
+    { k: "G5", who: "A", note: "A picks" },
+    { k: "G6", who: "Decider", note: "Leader’s ban" },
+    { k: "G7", who: "Decider", note: "Last ban" },
   ];
   return (
     <ol className="draft" aria-label="Pick/ban order">
       {steps.map((s, i) => (
-        <li key={i} className={`draft-step ${s.k === 'Ban' ? 'is-ban' : s.who === '★' ? 'is-decider' : `is-${s.who.toLowerCase()}`}`} data-reveal>
+        <li
+          key={i}
+          className={`draft-step ${s.k === "Ban" ? "is-ban" : s.who === "Decider" ? "is-decider" : `is-${s.who.toLowerCase()}`}`}
+          data-reveal
+        >
           <span className="draft-k">{s.k}</span>
           <span className="draft-who">{s.who}</span>
           <span className="draft-note">{s.note}</span>
@@ -82,11 +108,12 @@ export function DraftDiagram() {
 
 export function KitCard({ kit, index }: { kit: Entry; index: number }) {
   return (
-    <li className="kit" data-reveal style={{ transitionDelay: `${index * 40}ms` }}>
-      <span className="kit-code">{str(kit, 'code')}</span>
+    <li className="kit" data-reveal>
       <h3>{kit.title}</h3>
       <p>{kit.summary}</p>
-      {str(kit, 'style') && <span className="kit-style">{str(kit, 'style')}</span>}
+      {str(kit, "style") && (
+        <span className="kit-style">{str(kit, "style")}</span>
+      )}
     </li>
   );
 }
@@ -95,11 +122,19 @@ export function NewsCard({ entry }: { entry: Entry }) {
   return (
     <article className="news-card" data-reveal>
       <p className="news-meta">
-        <span>{str(entry, 'category', 'Announcement')}</span>
-        {entry.publishedAt && <time dateTime={entry.publishedAt.toISOString()}>{fmt(entry.publishedAt)}</time>}
+        <span>{str(entry, "category", "Announcement")}</span>
+        {entry.publishedAt && (
+          <time dateTime={entry.publishedAt.toISOString()}>
+            {fmt(entry.publishedAt)}
+          </time>
+        )}
       </p>
       <h3>
-        <Link href={`/news/${entry.slug}`}>{entry.title}</Link>
+        <Link href={`/news/${entry.slug}`}>
+          {entry.slug === "announcing-the-minecraft-pvp-championship-series"
+            ? "Introducing MPCS"
+            : entry.title}
+        </Link>
       </h3>
       <p>{entry.summary}</p>
     </article>
@@ -107,16 +142,29 @@ export function NewsCard({ entry }: { entry: Entry }) {
 }
 
 export function fmt(d: Date) {
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
-export function Sections({ entries, numbered = false }: { entries: Entry[]; numbered?: boolean }) {
+export function Sections({
+  entries,
+  numbered = false,
+}: {
+  entries: Entry[];
+  numbered?: boolean;
+}) {
   return (
     <div className="sections">
       {entries.map((s, i) => (
         <article key={s.id} className="sec" data-reveal>
           <div className="sec-label">
-            {numbered && <span className="sec-n">{String(i + 1).padStart(2, '0')}</span>}
+            {numbered && (
+              <span className="sec-n">{String(i + 1).padStart(2, "0")}</span>
+            )}
             {s.summary && <p className="eyebrow">{s.summary}</p>}
           </div>
           <div>
@@ -147,17 +195,17 @@ export function NotifyBand({ title, text }: { title: string; text: string }) {
     <section className="notify-band" id="notify" aria-labelledby="notify-title">
       <div className="wrap notify-inner" data-reveal>
         <div>
-          <p className="eyebrow">League updates</p>
           <h2 id="notify-title">{title}</h2>
           <p>{text}</p>
         </div>
-        <Link href="/news" className="btn">Read announcements</Link>
+        <Link href="/news" className="btn">
+          Read announcements
+        </Link>
       </div>
     </section>
   );
 }
 
 export function forPage(sections: Entry[], page: string) {
-  return sections.filter((s) => str(s, 'page') === page);
+  return sections.filter((s) => str(s, "page") === page);
 }
-
