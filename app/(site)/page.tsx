@@ -1,22 +1,26 @@
 import Link from "next/link";
 import { Icon } from "@/lib/ui";
-import { listPublished } from "@/lib/content";
+import {
+  ChampionshipMotion,
+  ChampionshipCrest,
+  KitStudio,
+  DraftDemo,
+} from "../_components/championship-interactions";
+import { listPublished, str } from "@/lib/content";
 import { currentSite } from "@/lib/site";
 import { NewsCard } from "../_components/blocks";
 
 export default async function Home() {
-  const kits = [
-    "Sword",
-    "Axe",
-    "UHC",
-    "Crystal",
-    "Netherite Pot",
-    "SMP",
-    "Mace",
-  ];
+  const entries = await listPublished(currentSite(), "kit");
+  const kits = entries.map((k) => ({
+    title: k.title,
+    summary: k.summary,
+    style: str(k, "style"),
+    code: str(k, "code"),
+  }));
   const news = await listPublished(currentSite(), "news", 1);
   return (
-    <>
+    <ChampionshipMotion>
       <section className="champ-hero">
         <div className="wrap champ-stage">
           <div className="champ-copy">
@@ -34,8 +38,14 @@ export default async function Home() {
               </span>
             </h1>
             <p className="champ-title">
-              A new stage.
-              <br />A higher standard.
+              <span className="headline-mask">
+                <span className="headline-line">TEAMWORK.</span>
+              </span>
+              <span className="headline-mask">
+                <span className="headline-line headline-outline">
+                  UNDER FIRE.
+                </span>
+              </span>
             </p>
             <p className="champ-intro">
               Four players. Seven kits. One championship.
@@ -51,17 +61,7 @@ export default async function Home() {
               </Link>
             </div>
           </div>
-          <div className="champ-emblem" aria-hidden="true">
-            <div className="emblem-frame">
-              <img
-                src="/brand/symbol-dark.svg"
-                alt=""
-                width="400"
-                height="400"
-              />
-            </div>
-            <span className="emblem-caption">MPCS.GG</span>
-          </div>
+          <ChampionshipCrest />
         </div>
         <div className="wrap season-rail">
           <div>
@@ -116,21 +116,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="kit-band">
-        <div className="wrap">
-          <div className="kit-heading">
-            <h2>Seven ways to compete.</h2>
-            <Link href="/format" className="text-action">
-              View the kit pool <Icon name="arrow" size={16} />
-            </Link>
-          </div>
-          <ul className="kit-roster">
-            {kits.map((k) => (
-              <li key={k}>{k}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <KitStudio kits={kits} />
+      <DraftDemo kits={kits.map((k) => k.title)} />
       <section className="wrap championship-next">
         <div className="next-season">
           <h2>
@@ -175,6 +162,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-    </>
+    </ChampionshipMotion>
   );
 }
